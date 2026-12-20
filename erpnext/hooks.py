@@ -1,12 +1,12 @@
 app_name = "erpnext"
 app_title = "FynqERP"
-app_publisher = "Frappe Technologies Pvt. Ltd."
-app_description = """ERP made simple"""
+app_publisher = "FynqAi"
+app_description = """Intelligent business operations, powered by FynqAi"""
 app_icon = "fa fa-th"
-app_color = "#e74c3c"
+app_color = "#6366F1"
 app_email = "hello@frappe.io"
 app_license = "GNU General Public License (v3)"
-source_link = "https://github.com/frappe/erpnext"
+source_link = "https://github.com/arnimsarkar/FynqERP"
 app_logo_url = "/assets/erpnext/images/fynqerp-logo.svg"
 app_home = "/desk/home"
 
@@ -47,10 +47,10 @@ code_only_modules = {
 
 develop_version = "15.x.x-develop"
 
-app_include_js = "erpnext.bundle.js"
-app_include_css = "erpnext.bundle.css"
-web_include_css = "erpnext-web.bundle.css"
-email_css = "email_erpnext.bundle.css"
+app_include_js = "fynqerp.bundle.js"
+app_include_css = "fynqerp.bundle.css"
+web_include_css = "fynqerp-web.bundle.css"
+email_css = "email_fynqerp.bundle.css"
 
 app_include_icons = [
 	"/assets/erpnext/icons/pos-icons.svg",
@@ -155,8 +155,8 @@ calendars = ["Task", "Work Order", "Sales Order", "Holiday List", "ToDo"]
 website_generators = ["BOM", "Sales Partner"]
 
 website_context = {
-	"favicon": "/assets/erpnext/images/erpnext-favicon.svg",
-	"splash_image": "/assets/erpnext/images/erpnext-logo.svg",
+	"favicon": "/assets/erpnext/images/fynqerp-favicon.svg",
+	"splash_image": "/assets/erpnext/images/fynqerp-logo.svg",
 }
 
 # nosemgrep
@@ -607,12 +607,12 @@ scheduler_events = {
 	],
 }
 
-email_brand_image = "assets/erpnext/images/erpnext-logo.jpg"
+email_brand_image = "assets/erpnext/images/fynqerp-logo.png"
 
 default_mail_footer = """
 	<span>
 		Sent via
-		<a class="text-muted" href="https://frappe.io/erpnext?source=via_email_footer" target="_blank">
+		<a class="text-muted" href="https://github.com/arnimsarkar/FynqERP" target="_blank">
 			FynqERP
 		</a>
 	</span>

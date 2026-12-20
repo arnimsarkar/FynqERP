@@ -38,7 +38,7 @@ jobs:
         shell: bash
 
     env:
-      ERPNEXT_CI_USER: ci
+      FYNQERP_CI_USER: ci
       CI_DB_DATADIR: /home/ci/db-ram/data
       PIP_CACHE_DIR: /home/ci/.cache/pip
       npm_config_cache: /home/ci/.cache/npm
@@ -80,7 +80,7 @@ jobs:
         run: |
           curl -fSL --retry 5 --retry-all-errors --retry-delay 5 \
             -o /tmp/erpnext-v14.sql.gz \
-            https://github.com/frappe/erpnext/releases/download/v14-baseline/erpnext-v14.sql.gz
+            https://github.com/arnimsarkar/FynqERP/releases/download/v14-baseline/erpnext-v14.sql.gz
 
       - name: Install
         run: bash ${GITHUB_WORKSPACE}/.github/helper/install.sh
@@ -91,13 +91,13 @@ jobs:
           DB_USER_HOST: '%'
           SKIP_SYSTEM_SETUP: "1"
           SKIP_WKHTMLTOX_SETUP: 1
-          CI_SKIP_ERPNEXT_ASSETS: 1
+          CI_SKIP_FYNQERP_ASSETS: 1
           # Anonymous git to github.com gets throttled to a 401; authenticate the clones.
           CI_GITHUB_TOKEN: ${{ github.token }}
 
       - name: Run Patch Tests
         run: |
-          su -m "$ERPNEXT_CI_USER" -s /bin/bash <<'EOF'
+          su -m "$FYNQERP_CI_USER" -s /bin/bash <<'EOF'
           set -eo pipefail
           cd ~/frappe-bench/
           jq 'del(.install_apps)' ~/frappe-bench/sites/test_site/site_config.json > tmp.json
@@ -106,7 +106,7 @@ jobs:
           bench --site test_site --force restore /tmp/erpnext-v14.sql.gz
 
           git -C "apps/frappe" remote set-url upstream https://github.com/frappe/frappe.git
-          git -C "apps/erpnext" remote set-url upstream https://github.com/frappe/erpnext.git
+          git -C "apps/erpnext" remote set-url upstream https://github.com/arnimsarkar/FynqERP.git
 
           # Start every bench process except the background workers. If workers run during a
           # migrate, they pick up the orphan-link cleanup jobs it enqueues and race its schema

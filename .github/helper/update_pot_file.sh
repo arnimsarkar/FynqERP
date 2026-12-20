@@ -8,7 +8,7 @@ pip install frappe-bench
 bench -v init frappe-bench --frappe-branch "${BASE_BRANCH}" --skip-assets --skip-redis-config-generation --python "$(which python)"
 cd ./frappe-bench || exit
 
-echo "Get ERPNext..."
+echo "Get FynqERP..."
 bench get-app --skip-assets erpnext "${GITHUB_WORKSPACE}"
 
 echo "Generating POT file..."
@@ -22,7 +22,7 @@ git config user.name "frappe-release-bot[bot]"
 
 echo "Setting the correct git remote..."
 # Here, the git remote is a local file path by default. Let's change it to the upstream repo.
-git remote set-url upstream https://github.com/frappe/erpnext.git
+git remote set-url upstream https://github.com/arnimsarkar/FynqERP.git
 
 echo "Creating a new branch..."
 isodate=$(date -u +"%Y-%m-%d")
@@ -37,4 +37,4 @@ gh auth setup-git
 git push -u upstream "${branch_name}"
 
 echo "Creating a PR..."
-gh pr create --fill --base "${BASE_BRANCH}" --head "${branch_name}" --reviewer ${PR_REVIEWER} -R frappe/erpnext
+gh pr create --fill --base "${BASE_BRANCH}" --head "${branch_name}" --reviewer ${PR_REVIEWER} -R arnimsarkar/FynqERP

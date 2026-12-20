@@ -1,4 +1,32 @@
-<svg width="100" height="100" viewBox="0.62207 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M72.0506 0H29.1935C13.4139 0 0.62207 12.7919 0.62207 28.5714V71.4286C0.62207 87.2081 13.4139 100 29.1935 100H72.0506C87.8302 100 100.622 87.2081 100.622 71.4286V28.5714C100.622 12.7919 87.8302 0 72.0506 0Z" fill="#0089FF"/>
-<path fill-rule="evenodd" clip-rule="evenodd" d="M68.0067 32.945H66.3293H44.5235H33.6205V23.999H68.0067V32.945ZM44.5233 53.9122V66.2129H68.2861V75.1589H33.6204V44.9662H44.5233H66.3291V53.9122H44.5233Z" fill="white"/>
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="18" y1="8" x2="110" y2="122" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1026"/>
+      <stop offset="0.55" stop-color="#181B3E"/>
+      <stop offset="1" stop-color="#312E81"/>
+    </linearGradient>
+    <linearGradient id="q" x1="35" y1="32" x2="98" y2="98" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67E8F9"/>
+      <stop offset="0.48" stop-color="#818CF8"/>
+      <stop offset="1" stop-color="#C084FC"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(95 30) rotate(135) scale(58)">
+      <stop stop-color="#22D3EE" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="0" y="0" width="128" height="128" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#020617" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="32" fill="url(#bg)"/>
+  <rect x="4" y="4" width="120" height="120" rx="32" fill="url(#glow)"/>
+  <rect x="4.75" y="4.75" width="118.5" height="118.5" rx="31.25" stroke="white" stroke-opacity="0.12" stroke-width="1.5"/>
+  <g filter="url(#shadow)">
+    <path d="M82.5 44.5C76.5 35.5 65.5 30 53.5 32.5C39 35.5 31.5 50 35 64.5C38.5 79.5 52 89.5 66.5 86C75.5 84 82.5 78 86.5 70" stroke="url(#q)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M74 74L96 96" stroke="url(#q)" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="97" cy="97" r="6" fill="#A5F3FC"/>
+    <path d="M94 22L97 30.5L105.5 33.5L97 36.5L94 45L91 36.5L82.5 33.5L91 30.5L94 22Z" fill="#C4B5FD"/>
+    <circle cx="39" cy="29" r="2.5" fill="#67E8F9" fill-opacity="0.85"/>
+    <circle cx="29" cy="44" r="1.8" fill="#A5B4FC" fill-opacity="0.7"/>
+  </g>
 </svg>

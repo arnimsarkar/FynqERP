@@ -13,7 +13,7 @@ permissions:
 jobs:
   assets:
     name: Pre-build assets
-    if: github.repository == 'frappe/erpnext'
+    if: github.repository == 'arnimsarkar/FynqERP'
     uses: frappe/pilot/.github/workflows/app-assets.yml@develop
     permissions:
       contents: write

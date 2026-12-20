@@ -3,13 +3,13 @@
   "description": "Open Source ERP System powered by the Frappe Framework",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/frappe/erpnext.git"
+    "url": "git+https://github.com/arnimsarkar/FynqERP.git"
   },
-  "homepage": "https://frappe.io/erpnext",
+  "homepage": "https://github.com/arnimsarkar/FynqERP",
   "author": "Frappe Technologies Pvt. Ltd.",
   "license": "GPL-3.0",
   "bugs": {
-    "url": "https://github.com/frappe/erpnext/issues"
+    "url": "https://github.com/arnimsarkar/FynqERP/issues"
   },
   "scripts": {
     "postinstall": "cd banking && yarn install && cd ../islands && yarn install",

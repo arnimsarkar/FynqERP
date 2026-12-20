@@ -1,0 +1,23 @@
+<svg width="640" height="160" viewBox="0 0 640 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="20" y1="12" x2="138" y2="148" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1026"/>
+      <stop offset="0.55" stop-color="#181B3E"/>
+      <stop offset="1" stop-color="#312E81"/>
+    </linearGradient>
+    <linearGradient id="q" x1="44" y1="36" x2="124" y2="124" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67E8F9"/>
+      <stop offset="0.48" stop-color="#818CF8"/>
+      <stop offset="1" stop-color="#C084FC"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(4 8)">
+    <rect x="4" y="4" width="120" height="120" rx="32" fill="url(#bg)"/>
+    <path d="M82.5 44.5C76.5 35.5 65.5 30 53.5 32.5C39 35.5 31.5 50 35 64.5C38.5 79.5 52 89.5 66.5 86C75.5 84 82.5 78 86.5 70" stroke="url(#q)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M74 74L96 96" stroke="url(#q)" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="97" cy="97" r="6" fill="#A5F3FC"/>
+    <path d="M94 22L97 30.5L105.5 33.5L97 36.5L94 45L91 36.5L82.5 33.5L91 30.5L94 22Z" fill="#C4B5FD"/>
+  </g>
+  <text x="164" y="80" fill="#0F172A" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="54" font-weight="750" letter-spacing="-1.5">FynqERP</text>
+  <text x="168" y="112" fill="#64748B" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="2.4">A FYNQAI PRODUCT</text>
+</svg>

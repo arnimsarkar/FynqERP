@@ -1,7 +1,7 @@
 # Copyright (c) 2015, Frappe Technologies Pvt. Ltd. and Contributors
 # License: GNU General Public License v3. See license.txt
 
-# FynqERP - web based ERP (http://erpnext.com)
+# FynqERP - web based ERP (https://github.com/arnimsarkar/FynqERP)
 # For license information, please see license.txt
 
 import json

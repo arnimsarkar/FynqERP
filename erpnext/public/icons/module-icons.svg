@@ -4,7 +4,7 @@
      This sprite is inserted into the page, so the style block below is a document stylesheet: it can
      style the tiles that hold an icon as well as the shapes inside one. -->
 
-<svg id="erpnext-module-symbols" aria-hidden="true" style="display: none;" class="icon" xmlns="http://www.w3.org/2000/svg">
+<svg id="fynq-module-symbols" aria-hidden="true" style="display: none;" class="icon" xmlns="http://www.w3.org/2000/svg">
 	<style>
 		/* Tones. A symbol fills from --duotone-light and --duotone-dark. Only custom properties reach
 		   inside a use element, so the surface holding the icon sets them, and a symbol's own

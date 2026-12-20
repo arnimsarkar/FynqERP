@@ -6,7 +6,7 @@
  "default_view": "List",
  "description": "A view of your workstations and what each is doing.",
  "doctype": "DocType",
- "documentation": "https://docs.frappe.io/erpnext/user/manual/en/plant-floor",
+ "documentation": "",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [

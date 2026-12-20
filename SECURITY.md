@@ -1,7 +1,9 @@
 # Security Policy
 
-The ERPNext team and community take security issues seriously. To report a security issue, fill out the form at [https://erpnext.com/security/report](https://erpnext.com/security/report).
+The FynqERP team takes security issues seriously.
 
-You can help us make ERPNext and all it's users more secure by following the [Reporting guidelines](https://erpnext.com/security).
+To report a security issue, use the repository's private security advisory flow:
 
-We appreciate your efforts to responsibly disclose your findings. We'll endeavor to respond quickly, and will keep you updated throughout the process.
+https://github.com/arnimsarkar/FynqERP/security
+
+Please include enough detail to reproduce and assess the issue, and avoid publicly disclosing sensitive findings until they have been reviewed. We appreciate responsible disclosure and will work to respond promptly.

@@ -3,10 +3,27 @@ FROM frappe/erpnext:v16.63.0
 USER frappe
 WORKDIR /home/frappe/frappe-bench
 
-# Overlay local FynqERP source onto apps/erpnext (node_modules is excluded by .dockerignore)
+# Remove the upstream app source inherited from the base image while preserving
+# its preinstalled Node dependencies. The build context is then copied cleanly,
+# so deleted legacy assets cannot survive in the final image.
+RUN set -e; \
+    rm -rf /tmp/fynq-node-modules; \
+    mkdir -p /tmp/fynq-node-modules/banking /tmp/fynq-node-modules/islands; \
+    if [ -d apps/erpnext/node_modules ]; then mv apps/erpnext/node_modules /tmp/fynq-node-modules/node_modules; fi; \
+    if [ -d apps/erpnext/banking/node_modules ]; then mv apps/erpnext/banking/node_modules /tmp/fynq-node-modules/banking/node_modules; fi; \
+    if [ -d apps/erpnext/islands/node_modules ]; then mv apps/erpnext/islands/node_modules /tmp/fynq-node-modules/islands/node_modules; fi; \
+    rm -rf apps/erpnext; \
+    mkdir -p apps/erpnext/banking apps/erpnext/islands; \
+    if [ -d /tmp/fynq-node-modules/node_modules ]; then mv /tmp/fynq-node-modules/node_modules apps/erpnext/node_modules; fi; \
+    if [ -d /tmp/fynq-node-modules/banking/node_modules ]; then mv /tmp/fynq-node-modules/banking/node_modules apps/erpnext/banking/node_modules; fi; \
+    if [ -d /tmp/fynq-node-modules/islands/node_modules ]; then mv /tmp/fynq-node-modules/islands/node_modules apps/erpnext/islands/node_modules; fi; \
+    rm -rf /tmp/fynq-node-modules
+
 COPY --chown=frappe:0 . /home/frappe/frappe-bench/apps/erpnext
 
-RUN ln -sfn /home/frappe/frappe-bench/apps/erpnext/node_modules apps/erpnext/erpnext/public/node_modules && \
+RUN rm -rf /home/frappe/frappe-bench/assets/erpnext && \
+    rm -f /home/frappe/frappe-bench/assets/assets.json /home/frappe/frappe-bench/assets/assets-rtl.json && \
+    ln -sfn /home/frappe/frappe-bench/apps/erpnext/node_modules apps/erpnext/erpnext/public/node_modules && \
     cd apps/erpnext && \
     (yarn install --frozen-lockfile || yarn install) && \
     cd /home/frappe/frappe-bench && \

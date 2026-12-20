@@ -35,7 +35,7 @@ env:
   DEBIAN_FRONTEND: noninteractive
   NODE_ENV: "production"
   WITH_COVERAGE: ${{ github.event_name != 'pull_request' }}
-  ERPNEXT_CI_USER: ci
+  FYNQERP_CI_USER: ci
   PIP_CACHE_DIR: /home/ci/.cache/pip
   npm_config_cache: /home/ci/.cache/npm
   YARN_CACHE_FOLDER: /home/ci/.cache/yarn
@@ -111,7 +111,7 @@ jobs:
 
       - name: Warm up test data
         run: |
-          su -m "${ERPNEXT_CI_USER:-frappe}" -s /bin/bash <<'EOF'
+          su -m "${FYNQERP_CI_USER:-frappe}" -s /bin/bash <<'EOF'
           cd ~/frappe-bench/
           bench --site test_site run-tests --lightmode --module erpnext.tests.bootstrap_test_data
           EOF
@@ -196,7 +196,7 @@ jobs:
 
       - name: Run Tests
         run: |
-          su -m "${ERPNEXT_CI_USER:-frappe}" -s /bin/bash <<'EOF'
+          su -m "${FYNQERP_CI_USER:-frappe}" -s /bin/bash <<'EOF'
           cd ~/frappe-bench/
           coverage_flag=""
           if [ "$WITH_COVERAGE" = "true" ]; then coverage_flag="--with-coverage"; fi

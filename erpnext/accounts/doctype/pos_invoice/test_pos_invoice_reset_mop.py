@@ -1,7 +1,7 @@
 # Copyright (c) 2024, Frappe Technologies Pvt. Ltd. and Contributors
 # See license.txt
 
-# Regression test for https://github.com/frappe/erpnext/issues/56501
+# Regression test for https://github.com/arnimsarkar/FynqERP/issues/56501
 # AttributeError: 'POSInvoice' object has no attribute 'is_created_using_pos'
 # when calling reset_mode_of_payments on a draft POS Invoice.
 

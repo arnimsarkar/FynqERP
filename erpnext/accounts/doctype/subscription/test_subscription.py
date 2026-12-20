@@ -715,7 +715,7 @@ class TestSubscription(FynqERPTestSuite):
 		self.assertRaises(frappe.ValidationError, subscription.process, posting_date=add_days(start_date, 7))
 
 	def test_subscription_cancels_at_period_end_without_end_date(self):
-		# https://github.com/frappe/erpnext/issues/57761 -- generate_invoice() rolls
+		# https://github.com/arnimsarkar/FynqERP/issues/57761 -- generate_invoice() rolls
 		# current_invoice_end forward to the next period before this check runs, so
 		# with no end_date to fall back on, cancel_at_period_end must compare
 		# against the period that just ended, not the (already advanced) next one.
@@ -901,7 +901,7 @@ class TestSubscription(FynqERPTestSuite):
 		self.assertEqual(subscription.status, "Active")
 
 	def test_cancelled_subscription_stays_cancelled_after_payment_and_reprocess(self):
-		# https://github.com/frappe/erpnext/issues/57761
+		# https://github.com/arnimsarkar/FynqERP/issues/57761
 		subscription = create_subscription(
 			start_date=nowdate(),
 			generate_invoice_at="Beginning of the current subscription period",

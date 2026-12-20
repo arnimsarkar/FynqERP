@@ -1,4 +1,4 @@
-# FynqERP - web based ERP (http://erpnext.com)
+# FynqERP - web based ERP (https://github.com/arnimsarkar/FynqERP)
 # Copyright (C) 2012 Frappe Technologies Pvt Ltd
 #
 # This program is free software: you can redistribute it and/or modify

@@ -4,14 +4,14 @@ import sys
 from urllib.parse import urlparse
 
 WEBSITE_REPOS = [
-	"erpnext_com",
+	"FynqERP",
 	"frappe_io",
 ]
 
 DOCUMENTATION_DOMAINS = [
-	"docs.erpnext.com",
 	"docs.frappe.io",
 	"frappeframework.com",
+	"github.com",
 ]
 
 
@@ -30,7 +30,7 @@ def is_documentation_link(word: str) -> bool:
 
 	if parsed_url.netloc == "github.com":
 		parts = parsed_url.path.split("/")
-		if len(parts) == 5 and parts[1] == "frappe" and parts[2] in WEBSITE_REPOS:
+		if len(parts) == 5 and parts[1] == "arnimsarkar" and parts[2] in WEBSITE_REPOS:
 			return True
 
 	return False
