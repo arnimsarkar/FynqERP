@@ -22,7 +22,7 @@ RUN set -e; \
 COPY --chown=frappe:0 . /home/frappe/frappe-bench/apps/erpnext
 
 RUN rm -rf /home/frappe/frappe-bench/assets/erpnext && \
-    rm -f /home/frappe/frappe-bench/assets/assets.json /home/frappe/frappe-bench/assets/assets-rtl.json && \
+    python -c "import json; from pathlib import Path; paths=[Path('/home/frappe/frappe-bench/assets') / name for name in ('assets.json', 'assets-rtl.json')]; [p.write_text(json.dumps({k: v for k, v in json.loads(p.read_text()).items() if 'erpnext' not in k}, indent=4) + '\n') for p in paths if p.exists()]" && \
     ln -sfn /home/frappe/frappe-bench/apps/erpnext/node_modules apps/erpnext/erpnext/public/node_modules && \
     cd apps/erpnext && \
     (yarn install --frozen-lockfile || yarn install) && \
