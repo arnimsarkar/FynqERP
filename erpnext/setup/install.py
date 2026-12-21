@@ -289,6 +289,12 @@ def add_app_name():
 	frappe.db.set_single_value("Website Settings", "app_name", "FynqERP")
 
 
+def clear_bootinfo_cache():
+	"""Drop cached desk boot payloads so branding changes reach existing sessions."""
+	for user in frappe.get_all("User", pluck="name"):
+		frappe.cache.hdel("bootinfo", user)
+
+
 def update_roles():
 	website_user_roles = ("Customer", "Supplier")
 	for role in website_user_roles:

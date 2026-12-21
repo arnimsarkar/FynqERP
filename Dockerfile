@@ -31,3 +31,8 @@ RUN rm -rf /home/frappe/frappe-bench/assets/erpnext && \
     bench build --app erpnext && \
     rm -f /home/frappe/frappe-bench/sites/assets && \
     chmod -R g=u /home/frappe/frappe-bench/assets
+
+# Apply product branding after the asset build. This must be last so a later
+# build cannot restore Frappe's compiled bundle or visible image files. The
+# technical package and /assets/frappe paths remain intact.
+RUN python apps/erpnext/docker/rebrand_frappe.py
