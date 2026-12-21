@@ -1,0 +1,23 @@
+// The desk sidebar is a fixed-height flex column: the header and user chip stay
+// in place while only the menu between them scrolls. Frappe's base rule sets
+// `overflow-x: hidden` on the outer panel, which also makes it a vertical scroll
+// container. Once the menu reaches its scroll boundary the wheel can expose
+// empty space below the sidebar.
+.body-sidebar {
+	overflow: hidden;
+}
+
+.body-sidebar .body-sidebar-top {
+	// Let the flex child shrink to the space left between the header and user
+	// chip. Without this the menu's intrinsic height can push past the panel.
+	min-height: 0;
+	padding-bottom: 0;
+	overflow-x: hidden;
+	overflow-y: auto;
+	// Keep the wheel inside the menu instead of chaining it to the panel/page.
+	overscroll-behavior: contain;
+}
+
+.body-sidebar .body-sidebar-bottom {
+	flex-shrink: 0;
+}
