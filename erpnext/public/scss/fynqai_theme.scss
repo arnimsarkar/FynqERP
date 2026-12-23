@@ -1,0 +1,249 @@
+// FynqAi desk theme. Imported after the ERP's existing component styles so the
+// token changes also reach widgets rendered by Frappe.
+
+body,
+.main-section {
+	font-family: var(--font-stack);
+	color: var(--fynq-ink);
+}
+
+body,
+.main-section,
+.page-content,
+.layout-main-section {
+	background: var(--fynq-canvas);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6,
+.modal-title,
+.page-title,
+.widget-title,
+.card-title {
+	font-family: "Manrope", "DM Sans", sans-serif;
+	letter-spacing: -0.02em;
+}
+
+.page-head {
+	background: var(--fynq-surface);
+	border-bottom: 1px solid var(--fynq-line);
+	color: var(--fynq-ink);
+}
+
+.body-sidebar {
+	// !important is needed because Frappe's dock styles repaint this panel with
+	// the `background` shorthand during route changes.
+	background-color: var(--fynq-surface-soft, #f7f8f2) !important;
+	border-right: 1px solid var(--fynq-line);
+	color: var(--fynq-ink-soft);
+	// The base theme animates the `background` shorthand. With a token-backed
+	// colour that animation can leave the panel transparent after a route
+	// change, so keep the width/border transitions and make the fill immediate.
+	transition: border-color 0.2s ease, width 0.3s ease-in-out;
+}
+
+[data-theme="dark"] .body-sidebar,
+.dark .body-sidebar {
+	background-color: var(--fynq-surface-soft, #1a2921) !important;
+}
+
+.body-sidebar .sidebar-header,
+.body-sidebar .body-sidebar-bottom {
+	background: transparent;
+}
+
+.body-sidebar .standard-items-band {
+	border-color: var(--fynq-line);
+}
+
+.body-sidebar .standard-sidebar-item,
+.body-sidebar .sidebar-item-container {
+	border-radius: 10px;
+}
+
+.body-sidebar .active-sidebar {
+	background: var(--fynq-accent-soft);
+	box-shadow: none;
+}
+
+.body-sidebar .active-sidebar .item-anchor,
+.body-sidebar .active-sidebar .sidebar-item-label,
+.body-sidebar .active-sidebar .sidebar-item-icon {
+	color: var(--fynq-forest);
+}
+
+.body-sidebar .standard-sidebar-item:not(.active-sidebar):hover,
+.body-sidebar .sidebar-item-container:not(.active-sidebar):hover {
+	background: var(--surface-gray-2);
+}
+
+.widget,
+.frappe-card,
+.card,
+.modal-content,
+.dropdown-menu {
+	background: var(--fynq-surface);
+	border: 1px solid var(--fynq-line);
+	border-radius: 16px;
+}
+
+.widget {
+	box-shadow: 0 1px 2px rgba(23, 43, 37, 0.04);
+}
+
+.shortcut-widget-box,
+.dashboard-widget-box,
+.number-widget-box {
+	border-radius: 16px;
+	transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.widget.onboarding-widget-box,
+.widget.shortcut-widget-box,
+.widget.dashboard-widget-box,
+.widget.number-widget-box {
+	border-radius: 16px;
+}
+
+.widget.number-widget-box {
+	background: var(--fynq-surface);
+}
+
+.shortcut-widget-box:hover {
+	border-color: var(--fynq-line-strong);
+	box-shadow: 0 10px 30px rgba(23, 43, 37, 0.08);
+	transform: translateY(-1px);
+}
+
+.widget-title,
+.widget-head .widget-title,
+.widget .widget-head .widget-label .widget-title,
+.widget.onboarding-widget-box .widget-head .widget-title {
+	color: var(--fynq-ink);
+	font-family: "Manrope", "DM Sans", sans-serif;
+	font-weight: 600;
+}
+
+.onboarding-widget-box {
+	border-top: 3px solid var(--fynq-accent);
+}
+
+.widget .text-muted,
+.text-muted {
+	color: var(--fynq-muted) !important;
+}
+
+.btn,
+.es-button {
+	font-family: var(--font-stack);
+	font-weight: 600;
+	letter-spacing: 0.01em;
+}
+
+.btn.btn-primary,
+.es-button[data-variant="solid"] {
+	background: var(--fynq-forest);
+	border-color: var(--fynq-forest);
+	color: #fffefa;
+	border-radius: 999px;
+}
+
+.btn.btn-primary:hover,
+.es-button[data-variant="solid"]:hover {
+	background: var(--fynq-forest-hover);
+	border-color: var(--fynq-forest-hover);
+}
+
+.btn.btn-primary:active,
+.es-button[data-variant="solid"]:active {
+	background: var(--fynq-forest-active);
+	border-color: var(--fynq-forest-active);
+}
+
+.btn.btn-default,
+.btn.btn-secondary,
+.es-button:not([data-variant]):not([data-icon-button="true"]),
+.es-button[data-variant="subtle"] {
+	background: var(--fynq-surface-soft);
+	border-color: var(--fynq-line);
+	color: var(--fynq-ink);
+	border-radius: 999px;
+}
+
+.btn.btn-default:hover,
+.btn.btn-secondary:hover,
+.es-button[data-variant="subtle"]:hover {
+	background: var(--surface-gray-2);
+	border-color: var(--fynq-line-strong);
+}
+
+.es-button[data-variant="outline"] {
+	background: transparent;
+	border-color: var(--fynq-line-strong);
+	color: var(--fynq-ink);
+	border-radius: 999px;
+}
+
+.form-control,
+.frappe-control .form-control,
+.control-input input,
+.control-input textarea {
+	background: var(--fynq-surface);
+	border: 1px solid var(--fynq-line);
+	border-radius: 10px;
+	color: var(--fynq-ink);
+}
+
+.form-control:focus,
+.frappe-control .form-control:focus,
+.control-input input:focus,
+.control-input textarea:focus {
+	border-color: var(--fynq-forest);
+	box-shadow: var(--focus-default);
+	outline: none;
+}
+
+a {
+	color: var(--blue-600);
+}
+
+a:hover {
+	color: var(--fynq-forest);
+}
+
+::selection {
+	background: var(--fynq-accent);
+	color: var(--fynq-ink);
+}
+
+.modal-content,
+.dropdown-menu {
+	box-shadow: 0 18px 50px rgba(23, 43, 37, 0.12);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+	background: var(--surface-gray-2);
+	color: var(--fynq-ink);
+}
+
+.page-footer,
+.web-footer {
+	color: var(--fynq-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.shortcut-widget-box {
+		transition: none;
+	}
+}

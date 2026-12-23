@@ -1,0 +1,185 @@
+// FynqAi design tokens, adapted from https://fynqai.com/.
+// The website pairs warm neutral surfaces with forest green and a lime accent;
+// the ERP keeps those cues while using slightly tighter radii for dense forms.
+
+@font-face {
+	font-family: "DM Sans";
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url("/assets/erpnext/fonts/fynqai/dm-sans-latin.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Manrope";
+	font-style: normal;
+	font-weight: 500 800;
+	font-display: swap;
+	src: url("/assets/erpnext/fonts/fynqai/manrope-latin.woff2") format("woff2");
+}
+
+:root,
+[data-theme="light"] {
+	--fynq-canvas: #f3f2ec;
+	--fynq-surface: #fffefa;
+	--fynq-surface-soft: #f7f8f2;
+	--fynq-surface-sage: #e5e9df;
+	--fynq-ink: #17231f;
+	--fynq-ink-soft: #26372f;
+	--fynq-muted: #68736d;
+	--fynq-line: rgba(23, 43, 37, 0.12);
+	--fynq-line-strong: rgba(23, 43, 37, 0.22);
+	--fynq-accent: #d7f36a;
+	--fynq-accent-soft: #eff8d2;
+	--fynq-forest: #163b31;
+	--fynq-forest-hover: #214c3f;
+	--fynq-forest-active: #0f2d25;
+
+	--font-stack: "DM Sans", "DM Sans Fallback", Arial, sans-serif;
+	--bg-color: var(--fynq-canvas);
+	--fg-color: var(--fynq-surface);
+	--card-bg: var(--fynq-surface);
+	--control-bg: var(--fynq-surface-soft);
+	--text-color: var(--fynq-ink);
+	--text-muted: var(--fynq-muted);
+	--border-color: var(--fynq-line);
+	--primary: var(--fynq-forest);
+	--primary-color: var(--fynq-forest);
+	--btn-primary: var(--fynq-forest);
+	--neutral: #fffefa;
+	--desk-sidebar-bg: var(--fynq-surface-soft);
+
+	--surface-base: var(--fynq-canvas);
+	--surface-sidebar: var(--fynq-surface-soft);
+	--surface-gray-1: var(--fynq-surface-soft);
+	--surface-gray-2: #eef0e8;
+	--surface-gray-3: var(--fynq-surface-sage);
+	--surface-gray-4: #d7ded3;
+	--surface-gray-5: #c3cec2;
+	--surface-gray-6: #9eaaa1;
+	--surface-gray-7: #738178;
+	--surface-gray-8: #4e5d54;
+	--surface-gray-9: var(--fynq-forest-hover);
+	--surface-gray-10: var(--fynq-forest);
+	--surface-elevation-1: var(--fynq-surface);
+	--surface-elevation-2: var(--fynq-surface);
+	--surface-elevation-3: var(--fynq-surface);
+
+	--ink-base: #fffefa;
+	--ink-gray-1: #f7f8f2;
+	--ink-gray-2: #e5e9df;
+	--ink-gray-3: #c9d2c8;
+	--ink-gray-4: #9eaaa1;
+	--ink-gray-5: #7a877f;
+	--ink-gray-6: var(--fynq-muted);
+	--ink-gray-7: #47544d;
+	--ink-gray-8: var(--fynq-ink);
+	--ink-gray-9: #101713;
+
+	--outline-gray-1: var(--fynq-line);
+	--outline-gray-2: var(--fynq-line);
+	--outline-gray-3: var(--fynq-line-strong);
+	--outline-gray-4: rgba(23, 43, 37, 0.3);
+	--outline-elevation-1: var(--fynq-line);
+	--outline-elevation-2: var(--fynq-line);
+
+	--gray-50: var(--fynq-surface-soft);
+	--gray-100: #eef0e8;
+	--gray-200: var(--fynq-surface-sage);
+	--gray-300: #d7ded3;
+	--gray-800: #2b3a33;
+	--gray-900: var(--fynq-ink);
+	--gray-950: #101713;
+
+	--blue-50: #eef5f0;
+	--blue-100: #dce9e0;
+	--blue-200: #bfd5c7;
+	--blue-300: #96b7a4;
+	--blue-400: #648c78;
+	--blue-500: #396551;
+	--blue-600: #2a5341;
+	--blue-700: #214436;
+	--blue-800: #18362b;
+	--blue-900: #10291f;
+	--blue-950: #0a1b15;
+	--yellow-300: #e8fa9c;
+	--yellow-400: var(--fynq-accent);
+	--yellow-500: #c5e34f;
+
+	--focus-default: 0 0 0 3px rgba(215, 243, 106, 0.5);
+	--focus-outline-default: 2px solid rgba(22, 59, 49, 0.5);
+}
+
+[data-theme="dark"],
+.dark {
+	--fynq-canvas: #101713;
+	--fynq-surface: #16221c;
+	--fynq-surface-soft: #1a2921;
+	--fynq-surface-sage: #213229;
+	--fynq-ink: #f0f2e9;
+	--fynq-ink-soft: #dce3da;
+	--fynq-muted: #a8b3ac;
+	--fynq-line: rgba(235, 242, 230, 0.12);
+	--fynq-line-strong: rgba(235, 242, 230, 0.22);
+	--fynq-accent: #d7f36a;
+	--fynq-accent-soft: #27371d;
+	--fynq-forest: #2f6b57;
+	--fynq-forest-hover: #3a7d65;
+	--fynq-forest-active: #245241;
+
+	--font-stack: "DM Sans", "DM Sans Fallback", Arial, sans-serif;
+	--bg-color: var(--fynq-canvas);
+	--fg-color: var(--fynq-surface);
+	--card-bg: var(--fynq-surface);
+	--control-bg: var(--fynq-surface-soft);
+	--text-color: var(--fynq-ink);
+	--text-muted: var(--fynq-muted);
+	--border-color: var(--fynq-line);
+	--primary: var(--fynq-forest);
+	--primary-color: var(--fynq-forest);
+	--btn-primary: var(--fynq-forest);
+	--neutral: #fffefa;
+	--desk-sidebar-bg: var(--fynq-surface-soft);
+
+	--surface-base: var(--fynq-canvas);
+	--surface-sidebar: var(--fynq-surface-soft);
+	--surface-gray-1: var(--fynq-surface-soft);
+	--surface-gray-2: #1e2e26;
+	--surface-gray-3: var(--fynq-surface-sage);
+	--surface-gray-4: #2b3e34;
+	--surface-gray-5: #3a4d42;
+	--surface-gray-6: #5f7166;
+	--surface-gray-7: #84948a;
+	--surface-gray-8: #a8b3ac;
+	--surface-gray-9: var(--fynq-forest-hover);
+	--surface-gray-10: var(--fynq-forest);
+	--surface-elevation-1: var(--fynq-surface);
+	--surface-elevation-2: var(--fynq-surface);
+	--surface-elevation-3: var(--fynq-surface);
+
+	--ink-base: #fffefa;
+	--ink-gray-1: #18251e;
+	--ink-gray-2: #223128;
+	--ink-gray-3: #31433a;
+	--ink-gray-4: #5f7166;
+	--ink-gray-5: #84948a;
+	--ink-gray-6: var(--fynq-muted);
+	--ink-gray-7: #c2ccc4;
+	--ink-gray-8: var(--fynq-ink);
+	--ink-gray-9: #f7f8f2;
+
+	--outline-gray-1: var(--fynq-line);
+	--outline-gray-2: var(--fynq-line);
+	--outline-gray-3: var(--fynq-line-strong);
+	--outline-gray-4: rgba(235, 242, 230, 0.3);
+	--outline-elevation-1: var(--fynq-line);
+	--outline-elevation-2: var(--fynq-line);
+
+	--blue-500: #d7f36a;
+	--blue-600: #e2fa91;
+	--yellow-300: #35451d;
+	--yellow-400: var(--fynq-accent);
+
+	--focus-default: 0 0 0 3px rgba(215, 243, 106, 0.35);
+	--focus-outline-default: 2px solid rgba(215, 243, 106, 0.55);
+}

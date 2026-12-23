@@ -1,0 +1,131 @@
+// FynqAi public/login surfaces. Kept separate from the desk bundle so the
+// marketing-site-inspired treatment does not leak into ERP forms.
+
+body {
+	--font-stack: "DM Sans", "DM Sans Fallback", Arial, sans-serif;
+	font-family: var(--font-stack);
+	color: var(--fynq-ink);
+	background: var(--fynq-canvas);
+}
+
+body[data-path="login"] {
+	background:
+		radial-gradient(circle at 85% 10%, rgba(215, 243, 106, 0.32), transparent 28rem),
+		radial-gradient(circle at 10% 90%, rgba(22, 59, 49, 0.08), transparent 26rem),
+		var(--fynq-canvas);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+	font-family: "Manrope", "DM Sans", sans-serif;
+	letter-spacing: -0.02em;
+	color: var(--fynq-ink);
+}
+
+body[data-path="login"] .page-card {
+	background: var(--fynq-surface);
+	border: 1px solid var(--fynq-line);
+	box-shadow: 0 22px 70px rgba(23, 43, 37, 0.1);
+}
+
+@media (min-width: 768px) {
+	body[data-path="login"] .page-card {
+		border-radius: 24px;
+	}
+}
+
+@media (max-width: 767px) {
+	body[data-path="login"] .page-card {
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+}
+
+.page-card-head {
+	border-bottom: 0;
+}
+
+body[data-path="login"] .page-card-head img.app-logo {
+	width: 44px;
+	height: 44px;
+	max-height: 44px;
+	border-radius: 12px;
+}
+
+.page-card-subtitle,
+.page-card .text-muted {
+	color: var(--fynq-muted) !important;
+}
+
+body[data-path="login"] .page-card .page-card-body input.form-control,
+body[data-path="login"] .page-card .page-card-body textarea.form-control {
+	background: var(--fynq-surface-soft);
+	border: 1px solid var(--fynq-line);
+	border-radius: 10px;
+	color: var(--fynq-ink);
+	min-height: 42px;
+}
+
+body[data-path="login"] .page-card .page-card-body input.form-control:focus,
+body[data-path="login"] .page-card .page-card-body textarea.form-control:focus {
+	background: var(--fynq-surface);
+	border-color: var(--fynq-forest);
+	box-shadow: var(--focus-default);
+	outline: none;
+}
+
+.page-card-actions .es-button {
+	min-height: 44px;
+	border-radius: 999px;
+	font-family: var(--font-stack);
+	font-weight: 600;
+}
+
+.page-card-actions .es-button[data-variant="solid"] {
+	background: var(--fynq-forest);
+	border-color: var(--fynq-forest);
+	color: #fffefa;
+}
+
+.page-card-actions .es-button[data-variant="solid"]:hover {
+	background: var(--fynq-forest-hover);
+	border-color: var(--fynq-forest-hover);
+}
+
+.page-card-actions .es-button:not([data-variant]) {
+	background: var(--fynq-surface-soft);
+	border: 1px solid var(--fynq-line);
+	color: var(--fynq-ink);
+}
+
+.page-card a,
+.web-footer a {
+	color: var(--fynq-forest);
+}
+
+.page-card a:hover,
+.web-footer a:hover {
+	color: var(--fynq-forest-hover);
+}
+
+.web-footer {
+	background: transparent;
+	color: var(--fynq-muted);
+	border-top: 1px solid var(--fynq-line);
+}
+
+::selection {
+	background: var(--fynq-accent);
+	color: var(--fynq-ink);
+}
